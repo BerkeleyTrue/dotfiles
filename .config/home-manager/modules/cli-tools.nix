@@ -229,10 +229,15 @@
             run = "plugin f3d -1";
             desc = "Zoom out preview";
           }
+          {
+            on = ["g" "."];
+            run = "hidden toggle";
+            desc = "toggle showing hidden files";
+          }
         ];
         settings = {
           mgr = {
-            show_hidden = true;
+            show_hidden = false;
           };
           plugin = {
             prepend_preloaders = f3dRules;
