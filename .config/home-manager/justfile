@@ -51,7 +51,13 @@ rollback:
   echo "rolling back to $PREV_GEN"
   $PREV_GEN/activate
 
-# Print nix client and nix-daemon versions. 
+# Push the icedshell build to attic
+[group('nix')]
+push-attic:
+  attic push bt-main $(nix path-info --recursive ~/.nix-profile/bin/icedshell | grep icedshell | head -n 1)
+  attic push bt-main $(nix path-info --recursive ~/.nix-profile | grep parinfer-rust | head -n 1)
+
+# Print nix client and nix-daemon versions.
 [group('nix')]
 check-nix-version:
   #!/usr/bin/env bash
