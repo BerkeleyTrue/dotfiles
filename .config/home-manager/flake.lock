@@ -417,7 +417,8 @@
         "nixpkgs": "nixpkgs_2",
         "pam-shim": "pam-shim",
         "parinfer-rust": "parinfer-rust",
-        "sops-nix": "sops-nix"
+        "sops-nix": "sops-nix",
+        "yamb": "yamb"
       }
     },
     "sops-nix": {
@@ -465,6 +466,22 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "yamb": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1786205317,
+        "narHash": "sha256-pbwKj4NuIiBMyuRVtbOYWBREZbyg1mKLoCWIAkxrygc=",
+        "owner": "h-hg",
+        "repo": "yamb.yazi",
+        "rev": "971b85862a1a2c5b8133da88b0dd4569adff296e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "h-hg",
+        "repo": "yamb.yazi",
         "type": "github"
       }
     }

@@ -11,7 +11,7 @@
         run = "f3d";
       }) [
         "3ds,3mf,abc,amf,dae,drc,dxf,fbx,glb,gltf,mdl,obj,off,ply,stl,usd,usda,usdc,usdz,vrml,wrl,x" # Meshes and scenes
-        "brep,fcstd,ifc,iges,igs,p21,step,stp,stpnc,xbf" # CAD and BIM
+        "brep,ifc,iges,igs,p21,step,stp,stpnc,xbf" # CAD and BIM
         "bpf,csd,gml,las,laz,pcd,pts,ptx,qi,sbet,slpk" # Point clouds and GIS
         "splat,spz" # Gaussian splats
         "cdf,dcm,ex2,exo,mha,mhd,nc,ncdf,nhdr,nrrd,vdb,vti,vtk,vtkhdf,vtm,vtp,vtr,vts,vtu" # Scientific and volumetric data
@@ -25,8 +25,10 @@
     # Blazingly fast terminal file manager
     programs.yazi = {
       enable = true;
+      initLua = ../resources/yazi/init.lua;
       plugins = {
         f3d = inputs.f3d-yazi;
+        yamb = inputs.yamb;
         zoom = pkgs.yaziPlugins.zoom; # f3d.yazi hands zooming non-model files over to it
         glow = pkgs.yaziPlugins.glow;
       };
@@ -45,6 +47,48 @@
           on = ["g" "."];
           run = "hidden toggle";
           desc = "toggle showing hidden files";
+        }
+
+        # yamb bookmarks
+        {
+          on = ["u" "a"];
+          run = "plugin yamb -- save";
+          desc = "Add bookmark";
+        }
+        {
+          on = ["u" "g"];
+          run = "plugin yamb -- jump_by_key";
+          desc = "Jump bookmark by key";
+        }
+        {
+          on = ["u" "G"];
+          run = "plugin yamb -- jump_by_fzf";
+          desc = "Jump bookmark by fzf";
+        }
+        {
+          on = ["u" "d"];
+          run = "plugin yamb -- delete_by_key";
+          desc = "Delete bookmark by key";
+        }
+        {
+          on = ["u" "D"];
+          run = "plugin yamb -- delete_by_fzf";
+          desc = "Delete bookmark by fzf";
+        }
+        {
+          on = ["u" "A"];
+          run = "plugin yamb -- delete_all";
+          desc = "Delete all bookmarks";
+        }
+        {
+          on = ["u" "r"];
+          run = "plugin yamb -- rename_by_key";
+          desc = "Rename bookmark by key";
+        }
+        {
+          on = ["u" "R"];
+          run = "plugin yamb -- rename_by_fzf";
+          desc = "Rename bookmark by fzf";
         }
       ];
       settings = {

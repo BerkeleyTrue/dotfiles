@@ -32,9 +32,13 @@
     parinfer-rust.url = "github:PhilTaken/parinfer-rust";
     parinfer-rust.inputs.nixpkgs.follows = "nixpkgs";
 
-    # yazi previewer for 3D models
+    # Yazi previewer for 3D models
     f3d-yazi.url = "github:DervexDev/f3d.yazi";
     f3d-yazi.flake = false;
+
+    # Yazi bookmarks manager
+    yamb.url = "github:h-hg/yamb.yazi";
+    yamb.flake = false;
   };
 
   outputs = inputs @ {flake-parts, ...}:
