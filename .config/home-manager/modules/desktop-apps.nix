@@ -56,6 +56,7 @@
         cutecom # serial terminal
         gimp3 # GNU Image Manipulation Program
         gparted # graphical partition manager
+        ghidra # Software reverse engineering
         hyprpicker # color picker that does not suck
         inkscape # vector graphics editor
         keybase # encrypted chat
@@ -68,7 +69,6 @@
         vlc # Cross-platform media player and streaming server
         wev # wayland event viewer
         wl-clipboard-rs # wayland clipboard cli
-        wordnet # lexical database for the English language
         zathura # pdf viewer
       ])
       ++ [
