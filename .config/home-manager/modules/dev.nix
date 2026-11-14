@@ -8,6 +8,7 @@
       notes-sync
       taskwarrior
       tmux
+      yazi
     ];
   };
 }
