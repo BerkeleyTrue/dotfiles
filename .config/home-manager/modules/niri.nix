@@ -45,6 +45,10 @@ in {
       ];
     };
 
+    # make GTK3 GtkFileChooserNative (and OpenURI etc.) go through
+    # xdg-desktop-portal so file pickers use termfilechooser/yazi
+    systemd.user.sessionVariables.GTK_USE_PORTAL = "1";
+
     xdg.configFile."niri/config.kdl".source = validate-config (kdl.serialize.nodes niri-config);
     xdg.configFile."xdg-desktop-portal-termfilechooser/config".text = ''
       [filechooser]
