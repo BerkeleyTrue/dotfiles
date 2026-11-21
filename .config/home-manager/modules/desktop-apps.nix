@@ -66,13 +66,13 @@
         orca-slicer # G-code generator for 3D printers
         spacenavd # 3Dconnexion device driver
         viewnior # fast image preview
-        vlc # Cross-platform media player and streaming server
         wev # wayland event viewer
         wl-clipboard-rs # wayland clipboard cli
         zathura # pdf viewer
       ])
       ++ [
         (config.lib.nixGL.wrap pkgs.kitty) # GPU-accelerated terminal emulator
+        (config.lib.nixGL.wrap pkgs.vlc) # Cross-platform media player and streaming server
         # (config.lib.nixGL.wrap pkgs.kicad)
         rofi # launcher
         rofi-spell # spell checker
