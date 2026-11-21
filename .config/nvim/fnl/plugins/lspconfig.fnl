@@ -97,6 +97,7 @@
 
   (command! :Format ":lua vim.lsp.buf.formatting()")
   (command! :LspDiagnostics "lua vim.diagnostic.setloclist()")
+  (command! :LspInfo ":checkhealth vim.lsp")
   (noremap  :zk go-to-prev {:silent true})
   (noremap  :zj go-to-next {:silent true}))
 
@@ -115,6 +116,7 @@
                               (r.conj :markdown.corpus))}
    :html {}
    :jsonls (jsonls-configs)
+   :kotlin_language_server {}
    :lua_ls {}
    :nil_ls {}
    :basedpyright {}

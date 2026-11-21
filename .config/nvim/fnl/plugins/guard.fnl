@@ -78,6 +78,10 @@
     (: :fmt :black)
     (: :append :isort))
 
+  (->
+    (ft :kotlin)
+    (: :fmt :lsp))
+
   (g! guard_config {:fmt_on_save false
                     :refresh_diagnostic false
                     :save_on_fmt false

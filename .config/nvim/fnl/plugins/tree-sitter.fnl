@@ -34,6 +34,7 @@
       :lua
       :markdown
       :markdown_inline
+      :kotlin
       :nix
       :prisma
       :pug

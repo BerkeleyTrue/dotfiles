@@ -22,6 +22,7 @@
         nixd # nix language server
         clojure-lsp
         slint-lsp
+        kotlin-language-server
         rust-analyzer # rust language server
         dockerfile-language-server # docker language server
         basedpyright # python language server
