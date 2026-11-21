@@ -2,8 +2,8 @@
 image/jpeg=viewnior.desktop;
 image/png=viewnior.desktop;
 image/webp=viewnior.desktop;
-model/stl=f3d.desktop;
 inode/directory=pcmanfm.desktop;
+model/stl=f3d.desktop;
 video/mp4=mpv.desktop;
 
 [Default Applications]
