@@ -62,9 +62,10 @@
         delta # A syntax-highlighter for git and diff output
         doggo # Command-line DNS Client for Humans.
         dust # A more intuitive version of du in rust
-        eza # A modern replacement for ls
         entr # Run arbitrary commands when files change
+        ethtool # Utility for controlling network drivers and hardware
         exiftool # Tool to read, write, and edit EXIF meta information
+        eza # A modern replacement for ls
         fd # A simple, fast and user-friendly alternative to find
         fzf # A command-line fuzzy finder
         glow # Render Markdown on the CLI, with pizzazz!
