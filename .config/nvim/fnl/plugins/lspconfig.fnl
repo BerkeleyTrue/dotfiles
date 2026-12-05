@@ -102,8 +102,8 @@
   (noremap  :zj go-to-next {:silent true}))
 
 (def lsps
-  {:ansiblels {:settings {:ansible {:validation {:lint {:enable false}}}}}
-   :bashls {}
+  {:bashls {}
+   :basedpyright {}
    :clojure_lsp {}
    :cssls {}
    :dockerls {}
@@ -119,7 +119,7 @@
    :kotlin_language_server {}
    :lua_ls {}
    :nil_ls {}
-   :basedpyright {}
+   :openscad_lsp {}
    :prismals {}
    :purescriptls {}
    :rust_analyzer {:settings {:rust-analyzer {:checkOnSave {:command :clippy}}}}

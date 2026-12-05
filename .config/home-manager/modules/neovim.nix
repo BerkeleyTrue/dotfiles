@@ -26,6 +26,7 @@
         rust-analyzer # rust language server
         dockerfile-language-server # docker language server
         basedpyright # python language server
+        openscad-lsp 
 
         alejandra # formatting nix
         shfmt # formatting shell scripts
