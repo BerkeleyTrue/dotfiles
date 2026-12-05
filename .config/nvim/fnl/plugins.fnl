@@ -12,7 +12,7 @@
   [{:name :danilamihailov/beacon.nvim :config (make-on-load beacon) :event :CursorMoved}
    {:name :berkeleytrue/vim-wakatime :description "track dev time"}
    {:name :acksld/nvim-revj.lua :description "Inverse of J, break args over lines."}
-   {:name :simrat39/symbols-outline.nvim :description "A tree like view for symbols in Neovim using the Language Server Protocol" :config (make-on-load symbols-outline) :cmd [:SymbolsOutline]}
+   {:name :hedyhli/outline.nvim :description "A tree like view for symbols in Neovim using the Language Server Protocol" :config (make-on-load symbols-outline) :cmd [:Outline] :lazy true}
    {:name :rmagatti/auto-session :description "auto-session saving for vim" :config (make-on-load auto-session)}
    {:name :HakonHarnes/img-clip.nvim :description "Effortlessly embed images into any markup language, like LaTeX, Markdown or Typst."
     :event :VeryLazy

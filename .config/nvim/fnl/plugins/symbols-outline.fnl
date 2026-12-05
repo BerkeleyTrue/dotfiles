@@ -1,12 +1,12 @@
 (module plugins.symbols-outline
-  {require
+  {autoload 
    {a aniseed.core
     r r
     md utils.module
-    utils utils}
+    utils utils
+    outline outline}
    require-macros [macros]})
 
 
 (defn main []
-  (when-let [so (md.prequire :symbols-outline)]
-    (so.setup)))
+  (outline.setup {}))
