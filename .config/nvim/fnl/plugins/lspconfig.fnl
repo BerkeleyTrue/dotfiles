@@ -75,6 +75,19 @@
           (vim.diagnostic.goto_prev {:severity vim.diagnostic.severity.WARNING})
           (vim.diagnostic.goto_prev {:severity vim.diagnostic.severity.INFO}))))))
 
+(defn lsp-restart []
+  "restart lsp clients attached to current buffer"
+  (let [buf (vim.api.nvim_get_current_buf)
+        clients (vim.lsp.get_clients {:bufnr buf})]
+    (if (= (length clients) 0)
+      (vim.notify "No LSP clients attached to current buffer" vim.log.levels.WARN)
+      (r.for-each
+        (fn [client]
+          (vim.notify (string.format "Restarting LSP client: %s" client.name) vim.log.levels.INFO)
+          (vim.lsp.stop_client client.id)
+          (vim.defer_fn #(vim.lsp.enable client.name) 500))
+        clients))))
+
 (defn- set-configs []
   (vim.diagnostic.config
     {:virtual_text true
@@ -98,7 +111,7 @@
   (command! :Format ":lua vim.lsp.buf.formatting()")
   (command! :LspDiagnostics "lua vim.diagnostic.setloclist()")
   (command! :LspInfo ":checkhealth vim.lsp")
-  (command! :LspRestart ":lua vim.lsp.stop_client(vim.lsp.get_clients()) vim.defer_fn(function() vim.cmd('edit') end, 500)")
+  (command! :LspRestart lsp-restart)
   (noremap  :zk go-to-prev {:silent true})
   (noremap  :zj go-to-next {:silent true}))
 
