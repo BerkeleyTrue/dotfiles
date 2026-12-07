@@ -39,6 +39,12 @@
     # Yazi bookmarks manager
     yamb.url = "github:h-hg/yamb.yazi";
     yamb.flake = false;
+
+    # library for openscad
+    bosl2 = {
+      url = "github:BelfrySCAD/BOSL2";
+      flake = false;
+    };
   };
 
   outputs = inputs @ {flake-parts, ...}:

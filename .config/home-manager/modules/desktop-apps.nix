@@ -1,4 +1,4 @@
-{
+{inputs, ...}: {
   flake.modules.homeManager.desktop-apps = {
     pkgs,
     config,
@@ -73,6 +73,7 @@
       ++ [
         (config.lib.nixGL.wrap pkgs.kitty) # GPU-accelerated terminal emulator
         (config.lib.nixGL.wrap pkgs.vlc) # Cross-platform media player and streaming server
+        (config.lib.nixGL.wrap pkgs.openscad)
         # (config.lib.nixGL.wrap pkgs.kicad)
         rofi # launcher
         rofi-spell # spell checker
@@ -84,6 +85,9 @@
     # don't know why this stopped working
     # xdg.dataFile."/aspell/english".source = "${enDict}/share/aspell/english";
     home.file.".local/share/aspell/english".source = "${enDict}/share/aspell/english";
+
+    # BOSL2 library for OpenSCAD, used via `include <BOSL2/std.scad>`
+    home.file.".local/share/OpenSCAD/libraries/BOSL2".source = inputs.bosl2;
 
     # enable app icons in the system tray for udiskie and nm-applet hm services
     xsession.preferStatusNotifierItems = true;
