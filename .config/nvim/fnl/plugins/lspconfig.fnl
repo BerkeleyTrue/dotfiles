@@ -98,6 +98,7 @@
   (command! :Format ":lua vim.lsp.buf.formatting()")
   (command! :LspDiagnostics "lua vim.diagnostic.setloclist()")
   (command! :LspInfo ":checkhealth vim.lsp")
+  (command! :LspRestart ":lua vim.lsp.stop_client(vim.lsp.get_clients()) vim.defer_fn(function() vim.cmd('edit') end, 500)")
   (noremap  :zk go-to-prev {:silent true})
   (noremap  :zj go-to-next {:silent true}))
 
