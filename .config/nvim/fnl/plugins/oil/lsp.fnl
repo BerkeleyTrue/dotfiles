@@ -109,7 +109,7 @@
        (fn oil-lsp-attach []
          (let [buffer (vim.api.nvim_get_current_buf)]
            (when-not (. (b buffer) :oil_lsp_started)
-             (b! buffer :oil_lsp_started true)
+             (tset (b buffer) :oil_lsp_started true)
              (augroup :OilLspAttached 
                 {:event [:BufReadPost
                          :BufWritePost
