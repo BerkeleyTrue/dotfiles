@@ -1,1 +1,0 @@
-/home/berkeleytrue/scad/relativity/relativity.scad
