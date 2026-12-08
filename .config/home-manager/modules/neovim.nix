@@ -1,11 +1,34 @@
 {self, ...}: {
-  flake.modules.homeManager.neovim = {pkgs, ...}: {
+  flake.modules.homeManager.neovim = {
+    pkgs,
+    config,
+    ...
+  }: let
+    # Formatter for OpenSCAD. Upstream ships no flake, and building from source
+    # needs ANTLR codegen (parser is not committed), so use the release binary.
+    scadformat = pkgs.stdenvNoCC.mkDerivation rec {
+      pname = "scadformat";
+      version = "0.10";
+      src = pkgs.fetchzip {
+        url = "https://github.com/hugheaves/scadformat/releases/download/v${version}/linux.zip";
+        hash = "sha256-+5dkRuR6PhTxyOdqHlyw66mn8gCJi60OV6zgUqtL1Gw=";
+        stripRoot = false;
+      };
+      nativeBuildInputs = [pkgs.autoPatchelfHook];
+      buildInputs = [pkgs.stdenv.cc.cc.lib];
+      installPhase = ''
+        runHook preInstall
+        install -Dm755 scadformat $out/bin/scadformat
+        runHook postInstall
+      '';
+    };
+  in {
     imports = [
       self.modules.homeManager.parinfer
     ];
-
     programs.neovim = {
       enable = true;
+
       extraLuaPackages = ps:
         with ps; [
           jsregexp # for luasnip
@@ -26,7 +49,8 @@
         rust-analyzer # rust language server
         dockerfile-language-server # docker language server
         basedpyright # python language server
-        openscad-lsp 
+        openscad-lsp
+        scadformat # formatting openscad files
 
         alejandra # formatting nix
         shfmt # formatting shell scripts
