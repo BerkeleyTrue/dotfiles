@@ -54,23 +54,21 @@
    :vimdoc])
              
 (defn init []
-  (let [id (vim.api.nvim_create_augroup :TreeSitterUser {:clear true})]
+  (let [id (n create_augroup :TreeSitterUser {:clear true})]
     (r.for-each
       (fn [lang] 
-        (vim.api.nvim_create_autocmd :FileType
-                                     {:group id
-                                      :pattern lang 
-                                      :callback (fn [] 
-                                                  (wo! foldmethod :expr)
-                                                  (wo! foldexpr "v:lua.vim.treesitter.foldexpr()")
-                                                  (bo! indentexpr "v:lua.require'nvim-treesitter'.indentexpr()")
-                                                  (vim.treesitter.start))}))
+        (n create_autocmd :FileType {:group id
+                                     :pattern lang 
+                                     :callback (fn [] 
+                                                 (wo! foldmethod :expr)
+                                                 (wo! foldexpr "v:lua.vim.treesitter.foldexpr()")
+                                                 (bo! indentexpr "v:lua.require'nvim-treesitter'.indentexpr()")
+                                                 (vim.treesitter.start))}))
       langs)
-    (vim.api.nvim_create_autocmd :User 
-                                 {:pattern :TSUpdate
-                                  :callback (fn []
-                                              (tset parsers :openscad openscad-parser))
-                                  :group id})))
+    (n create_autocmd :User {:pattern :TSUpdate
+                             :callback (fn []
+                                         (tset parsers :openscad openscad-parser))
+                             :group id})))
             
 (defn main []
   (ts.install langs)) ; required by nvim-treesitter or help docs are broken
