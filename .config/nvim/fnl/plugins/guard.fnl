@@ -81,6 +81,9 @@
   (->
     (ft :kotlin)
     (: :fmt :lsp))
+  (-> 
+    (ft :openscad)
+    (: :fmt {:cmd :scadformat :stdin true}))
 
   (g! guard_config {:fmt_on_save false
                     :refresh_diagnostic false
@@ -88,11 +91,13 @@
                     :always_save false})
 
   (augroup
-    :MarkdownGuard
-    ; add zf to format markdown
+    :GuardWOLsp
     {:event [:BufReadPre]
      :pattern :*.md
      :cmd "nnoremap <buffer> <silent> zf <CMD>Guard fmt<CR>"}
     {:event [:BufReadPre]
      :pattern :*.sql
+     :cmd "nnoremap <buffer> <silent> zf <CMD>Guard fmt<CR>"}
+    {:event [:BufReadPre]
+     :pattern :*.openscad
      :cmd "nnoremap <buffer> <silent> zf <CMD>Guard fmt<CR>"}))
