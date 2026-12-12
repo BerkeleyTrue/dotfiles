@@ -227,6 +227,22 @@
           (leaf "opacity" 0.9)
         ])
 
+        (plain "window-rule" [
+          (leaf "match" {
+            app-id = "(?i).*freecad.*";
+            title = "(?i).*(splash|loading).*";
+          })
+          (leaf "open-floating" true)
+        ])
+
+        (plain "window-rule" [
+          (leaf "match" {
+            app-id = "(?i).*freecad.*";
+          })
+          (leaf "exclude" {title = "^FreeCAD.*";})
+          (leaf "open-floating" true)
+        ])
+
         (plain "binds" [
           # Mod-? shows a list of important hotkeys.
           (plain "Mod+Shift+Slash" [(flag "show-hotkey-overlay")])
