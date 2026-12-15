@@ -7,10 +7,6 @@
     - [ ] reinstall glass
   - Taillights
     - [ ] scan
-- Homelab
-  - add soft-serve git server
-  - restructure dns for homelab services and tailscale
-  - yubal
 - Purely Functional Datastructures
 - mr2
   - email about k20 conversion axles
@@ -32,11 +28,14 @@
 - Husky
   - [ ] cf wing clone
     - [ ] wrap up cad
+        - [ ] fix polyline issue
   - [ ] android auto hacking
     - [x] replace desktop/boot splash
     - [x] enable usb adb
     - [ ] add internal power outlet for testing
     - [ ] test latest patched firmware
+- Homelab
+  - [ ] restructure dns for homelab services and tailscale
 
 ## Done
 
@@ -57,3 +56,6 @@
       - [x] derust spoke nips
       - [x] seal up spoke nips
     - [x] balance wheel weight
+- Homelab
+  - [x] add soft-serve git server
+  - [x] yubal
