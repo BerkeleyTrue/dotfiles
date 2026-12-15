@@ -347,6 +347,7 @@
             ])
 
           (plain "Mod+R" [(flag "switch-preset-column-width")])
+          (plain "Mod+Shift+R" [(flag "switch-preset-column-width-back")])
           (plain "Mod+F" [(flag "maximize-column")])
           (plain "Mod+Shift+F" [(flag "fullscreen-window")])
           (plain "Mod+Alt+F" [(flag "toggle-windowed-fullscreen")])
@@ -486,4 +487,3 @@
 # - `kdl.flag` for nodes with no arguments or children
 #
 # With that out of the way, here's the nixfied default config for niri.
-
