@@ -202,6 +202,12 @@
       lazygit = {
         enable = true;
         settings = {
+          git.diffRenderers = [
+            {
+              colorArg = "always";
+              command = "delta --dark --paging=never --side-by-side";
+            }
+          ];
           customCommands = [
             {
               key = "w";
