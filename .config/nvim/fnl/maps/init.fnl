@@ -160,6 +160,9 @@
 ; TODO: preserve highlight
 (vmap :gcw (preserve-cursor-loc "<esc>eb~`qv" :q "v") {:silent true
                                                        :desc "Capitalize word in selection"})
+; titlize line: capitalize every word in the current line
+(nnoremap :gcl (preserve-cursor-loc ":s/\\v<(\\w)/\\u\\1/g<CR>:noh<CR>" :q) {:silent true}
+                                                                            :desc "Titlize line (capitalize every word)")
 
 (nnoremap :<leader>m ":messages<CR>" {:desc "show messages" :silent true})
 
