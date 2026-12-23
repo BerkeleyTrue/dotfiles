@@ -116,6 +116,16 @@
   (words "foo Bar baz")
   (words "fooBarBaz"))
 
+(defn lines [str]
+  "Split a string into lines."
+  (->>
+    str
+    (to-string)
+    (lmatch "[^\n]+")))
+
+(comment
+  (lines "foo\nbar\nbaz"))
+
 (defn capitalize-words [str]
   (->>
     str

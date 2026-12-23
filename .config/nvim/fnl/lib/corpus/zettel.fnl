@@ -29,15 +29,19 @@
 (defn handle-write []
   "Before writing to file, prompt the user for a title."
   (fn handle-submit [title]
-    (let [bufnr (n get-current-buf)]
-      (if (> (length title) 3)
+    (let [bufnr (n get-current-buf)
+          title (-> title 
+                  (r.lines) 
+                  (r.first))] 
+      (if 
+        (< (length title) 4) (vim.print "Title too short.")
+        (> (length title) 100) (vim.print "Title too long.")
         (let [filename (vf fnameescape (.. (r.kebab-case title) ".md"))]
           (n del-augroup-by-name lib-augroup)
           (n buf-set-name 0 filename)
-          (metadata.update-file {:force? true 
+          (metadata.update-file {:force? true
                                  :tags [:zettel]})
-          (command "write"))
-        (vim.print "Title too short."))))
+          (command "write")))))
 
   (doto
     (Input popup-opts
