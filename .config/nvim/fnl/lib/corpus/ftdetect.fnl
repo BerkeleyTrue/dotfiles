@@ -43,3 +43,11 @@
   (if-let [p (search file ".corpus")]
     true
     false))
+
+(defn register []
+  "Register corpus detection"
+  (vim.filetype.add
+    {:pattern
+     {".*%.md$" (fn native-detect [path _bufnr]
+                  (when (ftdetect path)
+                    "markdown.corpus"))}}))

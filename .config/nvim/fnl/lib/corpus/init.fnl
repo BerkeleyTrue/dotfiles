@@ -78,86 +78,83 @@
 (defn init [{: file}]
   (let [file (vf fnamemodify (or file (vf expand "%")) ":p")]
     (when (ftdetect.ftdetect file)
-      (bo! filetype "markdown.corpus")
+      (when (not= (. vim :bo :filetype) "markdown.corpus")
+        (bo! filetype "markdown.corpus"))
       (nnoremap "<C-]>" #(shortcuts.go-to-or-create-shortcut) {:silent true :buffer true :desc "Corpus: Go to or create shortcut"})
-      ; have to use a caommand here because of the bang
+      ; have to use a command here because of the bang
       ; https://github.com/neovim/neovim/issues/18340
       ; where keymap callbacks aren't given 
-      (xnoremap "<C-]>" ":lua require('lib.corpus.shortcuts')['create-shortcut-on-selection']()<CR>" {:silent true :buffer true :desc "Corpus: Create shortcut on selection"})
-
-      (augroup :LibCorpusEnv
-        {:event [:BufWritePre]
-         :buffer 0
-         :callback
-         (fn before-write [{: file}]
-           (reflinks.update-file)
-           (metadata.update-file))}
-
-        {:event [:BufWritePost]
-         :buffer 0
-         :callback
-         (fn after-write [{: file}]
-           (when-not (zet.is-temp-zet? file)
-             (let [root (ftdetect.get-corpus-root file)
-                   file (path.get-relative-path root file)]
-               ((git.commit file root)))))}))))
+      (xnoremap "<C-]>" ":lua require('lib.corpus.shortcuts')['create-shortcut-on-selection']()<CR>" {:silent true :buffer true :desc "Corpus: Create shortcut on selection"}))))
 
 (defn main []
   (vim.treesitter.language.register :markdown :markdown.corpus)
   (command! :CorpusDetect (fn [] (let [file (vf expand "%")
                                        corpus? (ftdetect.ftdetect file)]
                                    (when corpus? (init {:file file})))))
-  (augroup :LibCorpus
-    {:event :VimEnter
-     :pattern :*
-     :callback
-     (fn vim-enter [{: file}]
-       (when (ftdetect.ftdetect (or file (vf expand "%")))
-         (command!
-           :Corpus
-           (fn on-corpus-command [{: args : bang}]
-             (choose args bang))
-           {:desc "Choose a corpus file"
-            :bang true
-            :nargs "*"
-            :complete complete})
+  (when (ftdetect.search (vf getcwd) ".corpus")
+    (ftdetect.register)
 
-         (command! :CorpusRefLinks #(reflinks.update-file))
-         (command! :CorpusMetaData #(metadata.update-file {:force? true}))
-         (command! :CorpusAddTag (fn [{: fargs}]
-                                   (metadata.update-file
-                                     {:tags fargs 
-                                      :force? true})) 
-                   {:nargs :*
-                    :desc "Add tags to the current file"
-                    :complete #[:reference :video :book :article :podcast :course :other]})
+    (command!
+      :Corpus
+      (fn on-corpus-command [{: args : bang}]
+        (choose args bang))
+      {:desc "Choose a corpus file"
+       :bang true
+       :nargs "*"
+       :complete complete})
+    (command! :CorpusRefLinks #(reflinks.update-file))
+    (command! :CorpusMetaData #(metadata.update-file {:force? true}))
+    (command! :CorpusAddTag (fn [{: fargs}]
+                              (metadata.update-file
+                                {:tags fargs
+                                 :force? true}))
+              {:nargs :*
+               :desc "Add tags to the current file"
+               :complete #[:reference :video :book :article :podcast :course :other]})
+    (command!
+      :CorpusZet
+      #(zet.create)
+      {:desc "Create a new temp zettel note"})
 
-         (command!
-           :CorpusZet
-           #(zet.create)
-           {:desc "Create a new temp zettel note"})
-         (init {:file (or file (vf expand "%"))})))}
+    (augroup :LibCorpus
+      {:event :FileType
+       :pattern :markdown.corpus
+       :callback init}
 
-    {:event [:CmdlineEnter]
-     :pattern :*
-     :callback
-     (fn on-command-line-enter []
-       (chooser.reset))}
+      {:event :CmdlineEnter
+       :pattern :*
+       :callback
+       (fn on-command-line-enter []
+         (chooser.reset))}
 
-    {:event [:CmdlineChanged]
-     :pattern :*
-     :callback
-     (fn on-command-line-changed [{: file}]
-       (let [char file
-             file (vf expand "%:p")]
-         (cmdline-changed char file)))}
+      {:event :CmdlineChanged
+       :pattern :*
+       :callback
+       (fn on-command-line-changed [{: file}]
+         (let [char file
+               file (vf expand "%:p")]
+           (cmdline-changed char file)))}
 
-    {:event [:CmdlineLeave]
-     :pattern :*
-     :callback
-     (fn on-command-line-leave []
-       (chooser.close))}
+      {:event :CmdlineLeave
+       :pattern :*
+       :callback
+       (fn on-command-line-leave []
+         (chooser.close))}
 
-    {:event [:BufNewFile :BufRead :BufEnter]
-     :pattern :*.md
-     :callback init}))
+      {:event :BufWritePre
+       :pattern :*.md
+       :callback
+       (fn before-write [{: file}]
+         (when (ftdetect.ftdetect file)
+           (reflinks.update-file)
+           (metadata.update-file)))}
+
+      {:event :BufWritePost
+       :pattern :*.md
+       :callback
+       (fn after-write [{: file}]
+         (when (ftdetect.ftdetect file)
+           (when-not (zet.is-temp-zet? file)
+             (let [root (ftdetect.get-corpus-root file)
+                   file (path.get-relative-path root file)]
+               ((git.commit file root))))))})))
