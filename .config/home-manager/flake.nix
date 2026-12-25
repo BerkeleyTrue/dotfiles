@@ -17,7 +17,7 @@
     pam-shim.url = "github:Cu3PO42/pam_shim";
     pam-shim.inputs.nixpkgs.follows = "nixpkgs";
 
-    # uses 25.11
+    # uses 26.11
     icedshell.url = "github:BerkeleyTrue/icedshell";
 
     # flake parts/dentritic
