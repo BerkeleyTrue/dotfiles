@@ -80,6 +80,7 @@
     (when (ftdetect.ftdetect file)
       (when (not= (. vim :bo :filetype) "markdown.corpus")
         (bo! filetype "markdown.corpus"))
+      (bo! modeline false)
       (nnoremap "<C-]>" #(shortcuts.go-to-or-create-shortcut) {:silent true :buffer true :desc "Corpus: Go to or create shortcut"})
       ; have to use a command here because of the bang
       ; https://github.com/neovim/neovim/issues/18340
