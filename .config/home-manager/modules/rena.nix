@@ -15,7 +15,7 @@ in {
     targets.genericLinux.nixGL.defaultWrapper = "mesaPrime";
 
     home.packages = with pkgs; [
-      nvtopPackages.intel
+      nvtop
       framework-tool # Swiss army knife for Framework laptops
     ];
 
