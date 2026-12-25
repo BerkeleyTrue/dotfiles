@@ -1,5 +1,6 @@
 {
   self,
+  inputs,
   ...
 }: {
   flake.modules.homeManager.cli-tools = {
@@ -47,6 +48,10 @@
   in {
     imports = [
       self.modules.homeManager.claude
+    ];
+
+    nixpkgs.overlays = [
+      inputs.kanban.overlays.default
     ];
 
     catppuccin.eza.enable = true;
@@ -124,29 +129,6 @@
         getOptions # A library for parsing command line options
         projects # A script to find all the top level git folders in a directory
       ];
-
-    xdg.configFile."taskell/config.ini".text = lib.generators.toINI {} {
-      general = {
-        filename = "kanban.md";
-      };
-
-      layout = {
-        padding = 1;
-        column_width = 30;
-        column_padding = 3;
-        description_indicator = "≡";
-        statusbar = true;
-      };
-
-      markdown = {
-        title = "##";
-        task = "-";
-        summary = "    >";
-        due = "    @";
-        subtask = "    *";
-        localTimes = false;
-      };
-    };
 
     xdg.configFile."zsh/nix-packages.zsh".source = pkgs.writeText "nix-packages" ''
       source "${pkgs.zsh-vi-mode}/share/zsh-vi-mode/zsh-vi-mode.plugin.zsh"
