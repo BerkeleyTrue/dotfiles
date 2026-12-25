@@ -1,4 +1,7 @@
-{self, ...}: {
+{
+  self,
+  ...
+}: {
   flake.modules.homeManager.cli-tools = {
     config,
     pkgs,
@@ -74,8 +77,9 @@
         htop # An interactive process viewer
         instaloader # Download public and private instagram accounts
         iputils # Network monitoring tools including ping
-        just # A command runner with a makefile-like syntax
         jq # Command-line JSON processor
+        just # A command runner with a makefile-like syntax
+        kanban # a cli kanban util
         lazydocker # simple terminal ui for both docker and docker-compose
         lsof # lists open files
         mermaid-cli # Generation of diagrams and flowcharts from text in a similar manner as markdown
@@ -95,6 +99,7 @@
         sops # Simple and flexible tool for managing secrets
         ssh-to-age # convert ssh private keys in ed25519 format to age keys
         tealdeer # A very fast implementation of tldr in Rust
+        tea # gitea cli client
         traceroute # print the route packets trace to network host
         udiskie # Removable disk automounter using udisks
         udisks # access and manipulate disks and media devices

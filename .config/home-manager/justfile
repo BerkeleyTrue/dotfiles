@@ -56,6 +56,7 @@ rollback:
 push-attic:
   attic push bt-main $(nix path-info --recursive ~/.nix-profile/bin/icedshell | grep icedshell | head -n 1)
   attic push bt-main $(nix path-info --recursive ~/.nix-profile | grep parinfer-rust | head -n 1)
+  attic push bt-main $(nix path-info --recursive ~/.nix-profile | grep kanban | head -n 1)
 
 # Print nix client and nix-daemon versions.
 [group('nix')]
