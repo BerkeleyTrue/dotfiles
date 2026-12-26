@@ -56,3 +56,6 @@ alias :wq='exit'
 
 # ufw
 alias ufw="sudo ufw"
+
+# kanban
+alias k="kanban"
