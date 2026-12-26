@@ -1,0 +1,34 @@
+#!/bin/sh
+# Report whether a reboot is needed for the running kernel.
+# Exit: 0 = fine, 1 = reboot recommended, 2 = reboot REQUIRED (modules gone).
+
+running=$(uname -r)
+moddir="/usr/lib/modules/$running"
+
+# the running kernel's module tree was removed by an upgrade.
+# modprobe can no longer load anything not already resident
+if [ ! -d "$moddir" ]; then
+    printf 'REBOOT REQUIRED: running kernel %s has no modules on disk (%s missing).\n' "$running" "$moddir"
+    printf 'Modules can no longer load. Reboot into the installed kernel.\n'
+    exit 2
+fi
+
+# a newer kernel of the same package is installed but not booted.
+pkgbase=$(cat "$moddir/pkgbase" 2>/dev/null)
+if [ -n "$pkgbase" ]; then
+    newest=$running
+    for d in /usr/lib/modules/*/; do
+        [ -f "$d/pkgbase" ] || continue
+        [ "$(cat "$d/pkgbase")" = "$pkgbase" ] || continue
+        v=$(basename "$d")
+        # pick the highest version for this pkgbase
+        newest=$(printf '%s\n%s\n' "$newest" "$v" | sort -V | tail -1)
+    done
+    if [ "$newest" != "$running" ]; then
+        printf 'Reboot recommended: running %s (%s), but %s is installed.\n' "$running" "$pkgbase" "$newest"
+        exit 1
+    fi
+fi
+
+printf 'No reboot needed: running %s, modules present, no newer kernel installed.\n' "$running"
+exit 0
