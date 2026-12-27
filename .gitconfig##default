@@ -4,7 +4,7 @@
 [credential]
 	helper = store
 [init]
-	defaultBranch = master
+	defaultBranch = main
 [pull]
 	rebase = true
 [credential "https://github.com"]
