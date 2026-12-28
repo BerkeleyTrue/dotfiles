@@ -1,0 +1,182 @@
+#!/usr/bin/env bash
+# fj — create and read Forgejo/Gitea issue dependencies over the REST API.
+# Token and host come from the login `tea` stored in ~/.config/tea/config.yml.
+#
+# Convention: centered on the dependency endpoint. "A blocked-by B" means B is a
+# dependency of A, set from A's side:
+#   POST /repos/{owner}/{repo}/issues/{A}/dependencies  with a body naming B.
+set -euo pipefail
+
+CONFIG="${TEA_CONFIG:-$HOME/.config/tea/config.yml}"
+
+usage() {
+	cat <<'EOF'
+fj — Forgejo issue dependencies
+
+Usage:
+  fj -R owner/repo blocked-by <issue> <blocker>...   issue is blocked by blocker(s)
+  fj -R owner/repo unblock    <issue> <blocker>       drop a blocker from issue
+  fj -R owner/repo deps       <issue>                 list what blocks issue
+  fj -R owner/repo check                              are dependencies enabled?
+
+Options:
+  -R, --repo owner/repo   target repo (required for every command)
+  -L, --login name        tea login to use (default: the default/first login)
+      --host url          override the login's host url
+  -h, --help              this message
+EOF
+}
+
+die() {
+	echo "error: $*" >&2
+	exit 2
+}
+
+read_login() {
+	local want="$1"
+	awk -v want="$want" '
+		function flush() { if (cur != "") { urls[cur] = u; toks[cur] = t; if (first == "") first = cur } }
+		/^[[:space:]]*-[[:space:]]*name:/            { flush(); cur = $3; u = ""; t = "" }
+		/^[[:space:]]*url:/                          { u = $2 }
+		/^[[:space:]]*token:/                        { t = $2 }
+		/^[[:space:]]*default:[[:space:]]*true[[:space:]]*$/ { def = cur }
+		END {
+			flush()
+			sel = want
+			if (sel == "") sel = (def != "" ? def : first)
+			if (sel == "" || (urls[sel] == "" && toks[sel] == "")) exit 1
+			print urls[sel] "\t" toks[sel]
+		}' "$CONFIG"
+}
+
+api() {
+	local method="$1" path="$2" body="${3:-}"
+	local args=(-s -w '\n%{http_code}' -X "$method" -H "Authorization: token $TOKEN")
+	[[ -n "$body" ]] && args+=(-H 'Content-Type: application/json' --data "$body")
+	curl "${args[@]}" "$HOST/api/v1$path"
+}
+
+report() {
+	local status="$1" action="$2"
+	case "$status" in
+	200 | 201) return 0 ;;
+	400) echo "$action: 400 malformed body" >&2 ;;
+	404) echo "$action: 404 repo/issue not found, or bad token (unauthorized writes return 404)" >&2 ;;
+	409) echo "$action: 409 would create a circular dependency, or the edge already exists" >&2 ;;
+	*) echo "$action: $status" >&2 ;;
+	esac
+	return 1
+}
+
+issue_meta() {
+	printf '{"owner":"%s","repo":"%s","index":%d}' "$1" "$2" "$3"
+}
+
+need_repo() {
+	[[ -n "$REPO" ]] || die "-R owner/repo is required"
+	OWNER="${REPO%%/*}"
+	NAME="${REPO##*/}"
+	[[ "$OWNER" != "$REPO" && -n "$OWNER" && -n "$NAME" ]] || die "repo must be owner/repo"
+}
+
+REPO="" LOGIN="" HOST_OVERRIDE=""
+while [[ $# -gt 0 ]]; do
+	case "$1" in
+	-R | --repo) REPO="${2:-}" && shift 2 ;;
+	-L | --login) LOGIN="${2:-}" && shift 2 ;;
+	--host) HOST_OVERRIDE="${2:-}" && shift 2 ;;
+	-h | --help)
+		usage
+		exit 0
+		;;
+	--)
+		shift
+		break
+		;;
+	-*) die "unknown option: $1" ;;
+	*) break ;;
+	esac
+done
+
+CMD="${1:-}"
+[[ -n "$CMD" ]] || {
+	usage
+	exit 0
+}
+shift
+
+[[ -f "$CONFIG" ]] || die "no tea config at $CONFIG"
+if ! login_line="$(read_login "$LOGIN")"; then
+	die "no login${LOGIN:+ named $LOGIN} in $CONFIG"
+fi
+HOST="${login_line%%$'\t'*}"
+TOKEN="${login_line#*$'\t'}"
+[[ -n "$HOST_OVERRIDE" ]] && HOST="$HOST_OVERRIDE"
+# drop any trailing slash
+HOST="${HOST%/}"
+
+case "$CMD" in
+check)
+	need_repo
+	resp="$(api GET "/repos/$OWNER/$NAME")"
+	status="${resp##*$'\n'}"
+	body="${resp%$'\n'*}"
+	report "$status" "repo info" || exit 1
+	if [[ "$(jq -r '.internal_tracker.enable_issue_dependencies' <<<"$body")" == "true" ]]; then
+		echo "dependencies enabled"
+	else
+		echo "dependencies DISABLED — enable them under the repo's issue settings"
+		exit 1
+	fi
+	;;
+
+deps)
+	need_repo
+	issue="${1:-}"
+	[[ -n "$issue" ]] || die "deps needs an issue number"
+	resp="$(api GET "/repos/$OWNER/$NAME/issues/$issue/dependencies")"
+	status="${resp##*$'\n'}"
+	body="${resp%$'\n'*}"
+	report "$status" "deps of #$issue" || exit 1
+	nums="$(jq -r 'map("#\(.number)") | join(" ")' <<<"$body")"
+	if [[ -z "$nums" ]]; then
+		echo "#$issue has no blockers"
+	else
+		echo "#$issue blocked by: $nums"
+	fi
+	;;
+
+blocked-by)
+	need_repo
+	issue="${1:-}"
+	[[ -n "$issue" ]] || die "blocked-by needs an issue number"
+	shift
+	[[ $# -ge 1 ]] || die "blocked-by needs at least one blocker"
+	rc=0
+	for blocker in "$@"; do
+		resp="$(api POST "/repos/$OWNER/$NAME/issues/$issue/dependencies" "$(issue_meta "$OWNER" "$NAME" "$blocker")")"
+		status="${resp##*$'\n'}"
+		if report "$status" "#$issue blocked-by #$blocker"; then
+			echo "#$issue blocked-by #$blocker: created"
+		else
+			rc=1
+		fi
+	done
+	exit "$rc"
+	;;
+
+unblock)
+	need_repo
+	issue="${1:-}"
+	blocker="${2:-}"
+	[[ -n "$issue" && -n "$blocker" ]] || die "unblock needs an issue number and a blocker"
+	resp="$(api DELETE "/repos/$OWNER/$NAME/issues/$issue/dependencies" "$(issue_meta "$OWNER" "$NAME" "$blocker")")"
+	status="${resp##*$'\n'}"
+	report "$status" "#$issue unblock #$blocker" || exit 1
+	echo "#$issue unblock #$blocker: ok"
+	;;
+
+*)
+	die "unknown command: $CMD"
+	;;
+esac
