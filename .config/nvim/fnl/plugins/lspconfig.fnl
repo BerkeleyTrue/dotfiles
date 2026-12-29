@@ -130,7 +130,7 @@
                               (r.conj :markdown.corpus))}
    :html {}
    :jsonls (jsonls-configs)
-   :kotlin_language_server {}
+   :kotlin_lsp {:cmd [:kotlin-lsp :--stdio]}
    :lua_ls {}
    :nil_ls {}
    :openscad_lsp {}

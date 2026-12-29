@@ -295,6 +295,26 @@
         "url": "https://forgejo.r3dm.com/bt/kanban.git"
       }
     },
+    "kotlin-lsp": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798563154,
+        "narHash": "sha256-govLy8izzNjEAfElAAUwWGTA4k2rg2Arw+Rz5yZPHSk=",
+        "ref": "refs/heads/main",
+        "rev": "64e4a965857fdd72b666325def0afd1e9f4b8922",
+        "revCount": 6,
+        "type": "git",
+        "url": "https://forgejo.r3dm.com/bt/kotlin-lsp-flake.git"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://forgejo.r3dm.com/bt/kotlin-lsp-flake.git"
+      }
+    },
     "nixgl": {
       "inputs": {
         "flake-utils": "flake-utils",
@@ -474,6 +494,7 @@
         "icedshell": "icedshell",
         "import-tree": "import-tree",
         "kanban": "kanban",
+        "kotlin-lsp": "kotlin-lsp",
         "nixgl": "nixgl_3",
         "nixpkgs": "nixpkgs_2",
         "pam-shim": "pam-shim",

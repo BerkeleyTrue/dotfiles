@@ -1,4 +1,8 @@
-{self, ...}: {
+{
+  self,
+  inputs,
+  ...
+}: {
   flake.modules.homeManager.neovim = {
     pkgs,
     config,
@@ -26,6 +30,9 @@
     imports = [
       self.modules.homeManager.parinfer
     ];
+    nixpkgs.overlays = [
+      inputs.kotlin-lsp.overlays.default
+    ];
     programs.neovim = {
       enable = true;
 
@@ -45,7 +52,7 @@
         nixd # nix language server
         clojure-lsp
         slint-lsp
-        kotlin-language-server
+        kotlin-lsp
         rust-analyzer # rust language server
         dockerfile-language-server # docker language server
         basedpyright # python language server

@@ -23,6 +23,9 @@
     kanban.url = "git+https://forgejo.r3dm.com/bt/kanban.git";
     kanban.inputs.nixpkgs.follows = "nixpkgs";
 
+    kotlin-lsp.url = "git+https://forgejo.r3dm.com/bt/kotlin-lsp-flake.git";
+    kotlin-lsp.inputs.nixpkgs.follows = "nixpkgs";
+
     # flake parts/dentritic
     flake-parts.url = "github:hercules-ci/flake-parts";
     flake-parts.inputs.nixpkgs-lib.follows = "nixpkgs";
