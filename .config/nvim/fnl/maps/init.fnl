@@ -83,17 +83,6 @@
 (vnoremap :u :<nop>)
 (vnoremap :gu :u {:desc "lowercase selection"})
 
-; In normal mode remove ( text object motion. I keep hiting this accidentally
-; and never use it intentially
-; (nnoremap "(" :<nop>)
-; (nnoremap ")" :<nop>)
-
-
-; in normal mode, run quick macro
-; use gQ to enter Exmode instead
-(nnoremap :Q "@qj" {:desc "run macro and move down one line"})
-(xnoremap :Q ":normal @q<CR>" {:desc "run macro over selection"})
-
 (nnoremap :Y :y$ {:desc "yank to end of line"})
 
 (vnoremap :< :<gv {:desc "reselect visual block after dedent"})
@@ -161,11 +150,18 @@
 (vmap :gcw (preserve-cursor-loc "<esc>eb~`qv" :q "v") {:silent true
                                                        :desc "Capitalize word in selection"})
 ; titlize line: capitalize every word in the current line
-(nnoremap :gcl (preserve-cursor-loc ":s/\\v<(\\w)/\\u\\1/g<CR>:noh<CR>" :q) {:silent true}
-                                                                            :desc "Titlize line (capitalize every word)")
+(nnoremap :gcl (preserve-cursor-loc ":s/\\v<(\\w)/\\u\\1/g<CR>:noh<CR>" :q) {:silent true
+                                                                             :desc "Titlize line (capitalize every word)"})
 
 (nnoremap :<leader>m ":messages<CR>" {:desc "show messages" :silent true})
 
 ; I have my delete key mapped to ctrl-backspace when held.
 ; see h key-notation
 (inoremap :<C-H> :<C-w> {:desc "delete word before cursor"})
+
+; multicursor 
+(defn clear-multicursor []
+  (r.void (n buf_clear_namespace 0 (n create_namespace :nvim.multicursor) 0 -1))) 
+
+(nnoremap :m<ESC> clear-multicursor {:desc "clear multicursor"})
+(command! :MulticursorClear clear-multicursor {:desc "clear multicursor"})

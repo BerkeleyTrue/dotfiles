@@ -150,6 +150,7 @@ function my_init() {
   source $XDG_CONFIG_HOME/shell/comp.zsh
   bindkey -M vicmd '^R' atuin-search-vicmd
   bindkey -M viins '^R' atuin-search-viins
+  zvm_bindkey viins '^H' backward-kill-word
 }
 zvm_after_init_commands+=(my_init)
 

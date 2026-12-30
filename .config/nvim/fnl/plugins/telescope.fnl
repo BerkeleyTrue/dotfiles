@@ -18,7 +18,7 @@
 
 (defn- setup []
   (let [vimgrep (-> config.values.vimgrep_arguments
-                    (r.concat [:--hidden :--no-ignore :--glob "!.git/*" :--glob "!.direnv/*" :--trim :--sort :path]))]
+                    (r.concat [:--trim :--sort :path]))]
     (telescope.setup
       {:defaults
        {:borderchars ["─" "│" "─" "│" "╭" "╮" "╯" "╰"]
