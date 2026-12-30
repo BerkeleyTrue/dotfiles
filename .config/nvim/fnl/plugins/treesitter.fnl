@@ -51,7 +51,8 @@
    :tsx
    :typescript
    :vim
-   :vimdoc])
+   :vimdoc
+   :yaml])
              
 (defn init []
   (let [id (n create_augroup :TreeSitterUser {:clear true})]
