@@ -69,6 +69,8 @@ The commit MUST be prefixed with one of the following types:
 - Explain the motivation for the change and contrast with previous behavior
 - Can consist of multiple paragraphs, each separated by a blank line
 - Wrap lines at 72 characters
+- Write only what the diff does not already show. Every sentence must add a fact a reader cannot get from the code. Omit the body entirely when the description says enough — a body is optional, not expected
+- No filler, no self-reference, no restating the description. Drop phrases like "this commit", "this change", "in order to", "it is worth noting", "basically", "simply", "as mentioned". Say the fact plainly
 
 ### 5. Footer(s) (OPTIONAL)
 
@@ -120,6 +122,8 @@ You MUST NOT do any of the following when writing commit messages:
 4. **NEVER end the description with a period**
 
 5. **NEVER use vague descriptions** like "update code", "fix stuff", "misc changes" — Be specific about what changed
+
+   **NEVER pad the body with slop** — no filler words, no sentences that merely restate the description or narrate what the diff already shows, no "this commit/change does X", no "in order to", "it is worth noting", "basically", "simply". If a sentence adds no fact the reader lacks, delete it; if the body adds nothing beyond the description, omit the body
 
 6. **NEVER exceed 72 characters** on the first line (type + scope + description combined)
 
