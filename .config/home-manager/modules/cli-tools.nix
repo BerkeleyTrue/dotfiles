@@ -13,6 +13,14 @@
       doCheck = false; # Will break on yash otherwise
     });
 
+    webp-to-jpeg = pkgs.writeShellApplication {
+      name = "webp-to-jpeg";
+      runtimeInputs = [pkgs.imagemagick];
+      text = ''
+        magick "$1" "$2"
+      '';
+    };
+
     projects = pkgs.writeShellApplication {
       name = "projects";
       runtimeInputs = [
@@ -126,6 +134,7 @@
         zsh # A shell designed for interactive use, although it is also a powerful scripting language
       ])
       ++ [
+        webp-to-jpeg
         getOptions # A library for parsing command line options
         projects # A script to find all the top level git folders in a directory
       ];
