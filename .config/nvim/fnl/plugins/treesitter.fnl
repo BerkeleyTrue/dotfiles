@@ -60,11 +60,11 @@
       (fn [lang] 
         (n create_autocmd :FileType {:group id
                                      :pattern lang 
-                                     :callback (fn [] 
-                                                 (wo! foldmethod :expr)
-                                                 (wo! foldexpr "v:lua.vim.treesitter.foldexpr()")
-                                                 (bo! indentexpr "v:lua.require'nvim-treesitter'.indentexpr()")
-                                                 (vim.treesitter.start))}))
+                                     :callback (fn []
+                                                 (when (pcall vim.treesitter.start)
+                                                   (wo! foldmethod :expr)
+                                                   (wo! foldexpr "v:lua.vim.treesitter.foldexpr()")
+                                                   (bo! indentexpr "v:lua.require'nvim-treesitter'.indentexpr()")))}))
       langs)
     (n create_autocmd :User {:pattern :TSUpdate
                              :callback (fn []
