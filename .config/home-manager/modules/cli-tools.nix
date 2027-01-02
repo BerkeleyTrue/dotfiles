@@ -67,6 +67,7 @@
       (with pkgs; [
         age # A simple, modern and secure encryption tool with small explicit keys, no config options, and UNIX-style composability
         antigen # zsh plugin manager
+        antigravity-cli # Google's Go-based terminal user interface (TUI) agent client
         attic-client # Multi-tenant Nix Binary Cache
         babashka # A Clojure babushka for the grey areas of bash
         bind # dns client
@@ -96,6 +97,7 @@
         lazydocker # simple terminal ui for both docker and docker-compose
         lsof # lists open files
         mermaid-cli # Generation of diagrams and flowcharts from text in a similar manner as markdown
+        omp # Terminal-based coding agent with multi-model support
         ngrok # Introspected tunnels to localhost
         p7zip # 7-Zip is a file archiver with a high compression ratio
         playerctl # pause/play music players ci
